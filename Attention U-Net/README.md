@@ -15,6 +15,7 @@ An optional late-fusion branch adds summer-2019 PRISM climate layers to the netw
 | `03_evaluate.py` | Step 3: predicts every test footprint and writes metrics |
 | `04_plot_history.py` | Learning curves (training vs validation) for one or more runs |
 | `05_ensemble_map.py` | Wall-to-wall map: mean and SD of the five fold models |
+| `06_export_blocks.py`| exports GIS cross validation blocks, buffer and footprint splits as shapfile |
 | `common.py` | Config, VRT mosaics, the common grid, spatial-block splits, raster reading, metrics |
 | `features.py` | GPU feature building (VV/VH ratio, terrain), aspect-aware augmentation, normalisation |
 | `model.py` | Attention U-Net, with the optional late-fusion branch |
@@ -76,7 +77,8 @@ Attention U-Net, `model.py`:
 - The grid is divided into blocks of 16 × 16 tiles (40.96 km), randomly assigned to 5 folds (`splits`, seed 42).
 - The folds rotate: in run *k*, fold *k* is the test set, fold *k*+1 (mod 5) is the validation set used for early stopping, and the other three folds are for training.
 - Training and validation tiles within 1 tile (2.56 km) of a test block are dropped (buffer).
-- `00b_block_size.py` helps to visualize autocorrelation. The residual autocorrelation range was about 1 km, so 41 km blocks keep test footprints well separated from training footprints while leaving enough blocks per fold. Also, we chose 41 km block size to balance the data distribution  between training, validation and testing. 
+- `00b_block_size.py` helps to visualize autocorrelation. The residual autocorrelation range was about 1 km, so 41 km blocks keep test footprints well separated from training footprints while leaving enough blocks per fold. Also, we chose 41 km block size to balance the data distribution  between training, validation and testing.
+- `o6_export_blocks.py` provides output as shapefile for blocks, buffer and gedi footprint which can be used for training other models.
 
 ## Running
 
