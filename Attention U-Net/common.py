@@ -19,7 +19,7 @@ from rasterio.windows import Window
 SOURCES = ("s2", "s1", "dem")
 
 
-# --------------------------------------------------------------------------- config
+# config
 def load_config(path):
     with open(path) as f:
         cfg = yaml.safe_load(f)
@@ -74,7 +74,7 @@ def save_json(obj, path):
         json.dump(obj, f, indent=2)
 
 
-# --------------------------------------------------------------------------- band-selected VRTs
+#  band-selected VRTs
 _VRT_TYPES = {"uint8": "Byte", "int8": "Int8", "uint16": "UInt16", "int16": "Int16",
               "uint32": "UInt32", "int32": "Int32", "float32": "Float32", "float64": "Float64"}
 
@@ -171,7 +171,7 @@ def build_vrts(cfg, key):
     return out
 
 
-# --------------------------------------------------------------------------- common grid
+#  common grid
 @dataclass
 class Grid:
     crs_wkt: str
@@ -274,7 +274,7 @@ def assign_tile_splits(grid, block_tiles, n_folds, test_fold, val_fold, buffer_t
     return tile_fold, tile_split, nbc
 
 
-# --------------------------------------------------------------------------- reading on the grid
+# reading on the grid
 def aligned_offset(src, grid, tol=1e-3):
     """(row_off, col_off) of the padded grid's origin in `src` pixels if `src` shares the grid's CRS,
     resolution and pixel lattice (then pixels are read directly, no resampling); otherwise None."""
