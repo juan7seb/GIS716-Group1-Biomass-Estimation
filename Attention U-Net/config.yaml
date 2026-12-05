@@ -3,8 +3,8 @@
 # Edit the two paths below after transferring your Globus folders to Hazel.
 # ---------------------------------------------------------------------------
 paths:
-  data_root: /rs1/researchers/m/mspreng/Dipesh/        
-  work_dir:  /share/usdamcst/doli/GEDI_results_32_3
+  data_root: dataset directory        
+  work_dir:  put your work directory
   gedi_gpkg: gedi_2019.gpkg                                  
   gedi_layer: null                                           # null = first layer in the gpkg
 
