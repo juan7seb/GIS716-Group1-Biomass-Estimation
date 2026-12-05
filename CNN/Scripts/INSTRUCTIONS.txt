@@ -52,16 +52,10 @@ Change all instances of /path/to/output/folder/ to your own output path
 4. hpc_concat.py (concat_out and concat_err)
 
 Description:
-This python script takes the mosaiced rasters from the previous script, and concatenates them into one raster with bands from Sentinel-1, Sentinel-2, and the DEM. For this project, only Sentinel-1 and Sentinel-2 rasters were concatenated, and edits needed to this script to do so are indicated below (DO NOT MAKE OTHER EDITS BEFORE DOING THIS OR LINES INDICATED BELOW WILL NO LONGER MATCH WITH THE CORRECT LINES OF CODE).
+This python script takes the mosaiced rasters from the previous script, and concatenates them into one raster with bands from Sentinel-1, Sentinel-2, and the DEM. For this project, only Sentinel-1 and Sentinel-2 rasters were concatenated.
 
 Edits to make:
 1. Change all instances of /path/to/output/folder/ to your own output path
-2. If concatenation of only Sentinel-1 and Sentinel-2 is required, make the following changes:
-	a. Comment out line 13, and uncomment line 16
-	b. Uncomment lines 62-66
-	c. Comment out lines 69-73
-	d. Comment out lines 100-101
-	e. Comment out lines 125-127
 
 ----------------------------------------------
 

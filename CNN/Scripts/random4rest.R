@@ -17,7 +17,7 @@ library(ranger)
 options(scipen = 999)
 set.seed(1972)
 
-folder <- "/path/to/output/folder//"
+folder <- "/path/to/output/folder/"
 
 #Reading in data----
 
@@ -183,7 +183,23 @@ abline(a = 0, b = 1)
 
 #Graphing----
 
-#CNN results were manually put in, extracted from bcnn_out.
+cnn <-  readLines(paste0(folder, "bcnn_21x21_out"))
+cnn_r2 <- as.numeric(sub("Testing R²: ", "", cnn[grepl("Testing R²:", cnn)]))
+cnn_rmse <- as.numeric(sub("RMSE: ", "", cnn[grepl("RMSE:", cnn)]))
+
+cnn <-  readLines(paste0(folder, "bcnn_5x5_out"))
+cnn_r2_5x5 <- as.numeric(sub("Testing R²: ", "", cnn[grepl("Testing R²:", cnn)]))
+cnn_rmse_5x5 <- as.numeric(sub("RMSE: ", "", cnn[grepl("RMSE:", cnn)]))
+
+df <- data.frame(
+  Model = rep(c("MLR", "RF",
+                "PLS", "CNN"), 2),
+  Sensor = rep(c("Window Size: 5×5", "Window Size: 21×21"), each = 4),
+  R2 = c(lr_r2_5x5, rf_r2_5x5, pls_r2_5x5, cnn_r2_5x5,
+         lr_r2, rf_r2, pls_r2, cnn_r2),
+  RMSE = c(lr_rmse_5x5, rf_rmse_5x5, pls_rmse_5x5, cnn_rmse_5x5,
+           lr_rmse, rf_rmse, pls_rmse, cnn_rmse)
+)
 
 df <- data.frame(
   Model = rep(c("MLR", "RF",
