@@ -7,15 +7,11 @@
 library(tidyverse)
 library(magrittr)
 library(readxl)
-library(RColorBrewer)
-library(patchwork)
 
 #Model management.
-library(corrplot)
 library(caret)
 
 #Special models.
-library(lme4)
 library(ranger)
 
 options(scipen = 999)

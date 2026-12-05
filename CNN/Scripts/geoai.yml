@@ -10,5 +10,11 @@ dependencies:
  - rasterio
  - tensorflow
  - keras
+ - r-terra
+ - r-tidyverse
+ - r-magrittr
+ - r-readxl
+ - r-caret
+ - r-ranger
 
 

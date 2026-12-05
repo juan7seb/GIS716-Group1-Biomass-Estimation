@@ -15,6 +15,8 @@ Edits to make:
 
 ----------------------------------------------
 
+2. CNN GDALWARP STEP
+
 Each of the rasters mosaiced in the above step was converted to the same CRS (EPSG:4326) in PowerShell. A Conda environment was created to do so (myPythonEnvironment), whose .yml file (geoai.yml) can be found in the same folder as this README. The code used to convert the CRS can be seen below.
 
 conda activate /path/to/conda/environment/myPythonEnvironment
@@ -36,7 +38,7 @@ conda deactivate
 
 ----------------------------------------------
 
-2. dem2terrain.R
+3. dem2terrain.R
 
 Description:
 This R script is used to calculate terrain variables from the DEM, and output a new .tif with all variables.
@@ -47,7 +49,7 @@ Change all instances of /path/to/output/folder/ to your own output path
 
 ----------------------------------------------
 
-3. hpc_concat.py (concat_out and concat_err)
+4. hpc_concat.py (concat_out and concat_err)
 
 Description:
 This python script takes the mosaiced rasters from the previous script, and concatenates them into one raster with bands from Sentinel-1, Sentinel-2, and the DEM. For this project, only Sentinel-1 and Sentinel-2 rasters were concatenated, and edits needed to this script to do so are indicated below (DO NOT MAKE OTHER EDITS BEFORE DOING THIS OR LINES INDICATED BELOW WILL NO LONGER MATCH WITH THE CORRECT LINES OF CODE).
@@ -67,7 +69,7 @@ All the following scripts assume that only Sentinel-1 and Sentinel-2 rasters wer
 
 ----------------------------------------------
 
-4. cv_blocks.py
+5. cv_blocks.py
 
 Description:
 This short script intersects the GEDI points with the Cross Validation (CV) blocks used for spatial blocking, to assign a label of "train", "test", or "val" to each GEDI point. This is to limit spatial leakage.
@@ -79,7 +81,7 @@ Edits to make:
 
 ----------------------------------------------
 
-5. hpc_points4cnn.py (points_out and points_err)
+6. hpc_points4cnn.py (points_out and points_err)
 
 Description:
 A window of pixels around each GEDI point was generated, whose size can either be 5x5 or 21x21 (selected by you, the user). To begin with, the script is set to generate a 21x21 window. This window of points is saved as a shapefile, along with a .csv with the contents of the shapefile. Furthermore, a shapefile of points is also generated, whereby every 5 consecutive GEDI points are collapsed into one point at the midpoint between them, and assigned a biomass value that is the average of all 5 points. This is used as the base points around which the 21x21 window is built, but note that the 5x5 window is not built around these averaged points, but rather around the original GEDI points.
@@ -97,7 +99,7 @@ All the following scripts are set as if a 21x21 window was generated in the prev
 
 ----------------------------------------------
 
-6. hpc_rasters4cnn.py (rasters_out and rasters_err)
+7. hpc_rasters4cnn.py (rasters_out and rasters_err)
 
 Description:
 For the window of pixels generated in the previous script, a raster image of the same size is extracted from the concatenated raster generated after hpc_concat.py is run. These raster images are saved in a new folder, to be used as training and testing images in the next script. Furthermore, a .csv file is generated, extracting climate values at the midpoint of each raster image. 
@@ -113,7 +115,7 @@ Edits to make:
 
 ----------------------------------------------
 
-7. hpc_bigcnn.py (bcnn_out and bcnn_err)
+8. hpc_bigcnn.py (bcnn_out and bcnn_err)
 
 Description
 A standard CNN is trained on the previously generated raster images to predict forest biomass. Accuracy metrics are extracted from predictions made on the testing dataset.
@@ -126,7 +128,7 @@ Edits to make:
 
 ----------------------------------------------
 
-7. hpc_fusecnn.py (fcnn_out and fcnn_err)
+9. hpc_fusecnn.py (fcnn_out and fcnn_err)
 
 Description
 A standard CNN with late fusion of climate data is trained on the raster images generated from hpc_rasters4cnn.py to predict forest biomass. Accuracy metrics are extracted from predictions made on the testing dataset.
@@ -140,7 +142,7 @@ Edits to make:
 
 ----------------------------------------------
 
-8. random4rest.R
+10. random4rest.R
 
 Description:
 This R script runs a random forest, partial least squares, and multiple linear regression on the .csv files generated when hpc_points4cnn.py was run. A graph is also generated.
