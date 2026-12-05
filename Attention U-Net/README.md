@@ -76,7 +76,7 @@ Attention U-Net, `model.py`:
 - The grid is divided into blocks of 16 × 16 tiles (40.96 km), randomly assigned to 5 folds (`splits`, seed 42).
 - The folds rotate: in run *k*, fold *k* is the test set, fold *k*+1 (mod 5) is the validation set used for early stopping, and the other three folds are for training.
 - Training and validation tiles within 1 tile (2.56 km) of a test block are dropped (buffer).
-- The block size was chosen with `00b_block_size.py`. The residual autocorrelation range was about 1 km, so 41 km blocks keep test footprints well separated from training footprints while leaving enough blocks per fold.
+- `00b_block_size.py` helps to visualize autocorrelation. The residual autocorrelation range was about 1 km, so 41 km blocks keep test footprints well separated from training footprints while leaving enough blocks per fold. Also, we chose 41 km block size to balance the data distribution  between training, validation and testing. 
 
 ## Running
 
